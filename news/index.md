@@ -65,6 +65,18 @@ Bug Fixes
   and the confidence intervals pooled over multiply imputed datasets,
   were based on a standard error that was too large by a factor of 1/S
   ([\#66](https://github.com/RobinDenz1/adjustedCurves/issues/66))
+- [`adjusted_rmst()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_rmst.md)
+  and
+  [`adjusted_rmtl()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_rmtl.md)
+  with `conf_int=TRUE` and multiply imputed data now pool the bootstrap
+  standard errors using Rubins Rule, as described in their documentation
+  and as already done in
+  [`adjustedsurv()`](https://robindenz1.github.io/adjustedCurves/reference/adjustedsurv.md)
+  and
+  [`adjustedcif()`](https://robindenz1.github.io/adjustedCurves/reference/adjustedcif.md).
+  Previously the standard errors were simply averaged over the imputed
+  datasets, which ignored the between-imputation variance and made the
+  confidence intervals too narrow
 
 ## adjustedCurves 0.12.0
 
