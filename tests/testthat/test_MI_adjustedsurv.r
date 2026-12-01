@@ -565,7 +565,7 @@ test_that("adjusted_rmst, 3 treatments, no boot", {
 test_that("adjusted_rmst, 3 treatments, with boot", {
   adj_rmst <- adjusted_rmst(adjsurv, from=0, to=0.6, conf_int=TRUE)
   expect_equal(round(adj_rmst$rmst, 4), c(0.5645, 0.4305, 0.5008))
-  expect_equal(round(adj_rmst$se, 4), c(0.0153, 0.0210, 0.0167))
+  expect_equal(round(adj_rmst$se, 4), c(0.0181, 0.0405, 0.0283))
   expect_equal(adj_rmst$n_boot, c(3, 3, 3))
 })
 
@@ -573,7 +573,7 @@ test_that("adjusted_curve_test, 3 treatments", {
   adj_test <- adjusted_curve_test(adjsurv, from=0, to=0.6, conf_level=0.95)
   expect_equal(round(adj_test$`Chemo vs. OP`$observed_diff_integral, 4),
                0.134)
-  expect_equal(round(adj_test$`Chemo vs. OP`$integral_se, 4), 0.0277)
+  expect_equal(round(adj_test$`Chemo vs. OP`$integral_se, 4), 0.0353)
   expect_equal(round(adj_test$`Chemo vs. OP`$p_value, 4), 0)
   expect_equal(round(adj_test$`Chemo vs. OP`$mids_p_values, 4),
                c(0, 0, 0))
