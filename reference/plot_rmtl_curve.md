@@ -17,7 +17,8 @@ plots the difference between or ratio of two adjusted RMTL curves.
 plot_rmtl_curve(adj, times=NULL, conf_int=FALSE,
                 conf_level=0.95, interpolation="steps",
                 contrast="none", group_1=NULL, group_2=NULL,
-                max_t=Inf, color=TRUE, linetype=FALSE,
+                paired_boot=TRUE, max_t=Inf,
+                color=TRUE, linetype=FALSE,
                 facet=FALSE, size=1, alpha=1, xlab="Time",
                 ylab="RMTL", title=NULL, subtitle=NULL,
                 legend.title="Group", legend.position="right",
@@ -86,6 +87,15 @@ plot_rmtl_curve(adj, times=NULL, conf_int=FALSE,
 - group_2:
 
   See argument `group_1`.
+
+- paired_boot:
+
+  Either `TRUE` or `FALSE`. Specifying whether the covariance between
+  group-specific estimates obtained from the same bootstrap samples
+  should be accounted for when estimating the standard errors and
+  confidence intervals of differences (`contrast="diff"`) or ratios
+  (`contrast="ratio"`). Defaults to `TRUE`. Only relevant when
+  `conf_int=TRUE` and `contrast` is either `"diff"` or `"ratio"`.
 
 - max_t:
 

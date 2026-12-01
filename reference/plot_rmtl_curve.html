@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">adjustedCurves</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,8 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plot_rmtl_curve</span><span class="op">(</span><span class="va">adj</span>, times<span class="op">=</span><span class="cn">NULL</span>, conf_int<span class="op">=</span><span class="cn">FALSE</span>,</span>
 <span>                conf_level<span class="op">=</span><span class="fl">0.95</span>, interpolation<span class="op">=</span><span class="st">"steps"</span>,</span>
 <span>                contrast<span class="op">=</span><span class="st">"none"</span>, group_1<span class="op">=</span><span class="cn">NULL</span>, group_2<span class="op">=</span><span class="cn">NULL</span>,</span>
-<span>                max_t<span class="op">=</span><span class="cn">Inf</span>, color<span class="op">=</span><span class="cn">TRUE</span>, linetype<span class="op">=</span><span class="cn">FALSE</span>,</span>
+<span>                paired_boot<span class="op">=</span><span class="cn">TRUE</span>, max_t<span class="op">=</span><span class="cn">Inf</span>,</span>
+<span>                color<span class="op">=</span><span class="cn">TRUE</span>, linetype<span class="op">=</span><span class="cn">FALSE</span>,</span>
 <span>                facet<span class="op">=</span><span class="cn">FALSE</span>, size<span class="op">=</span><span class="fl">1</span>, alpha<span class="op">=</span><span class="fl">1</span>, xlab<span class="op">=</span><span class="st">"Time"</span>,</span>
 <span>                ylab<span class="op">=</span><span class="st">"RMTL"</span>, title<span class="op">=</span><span class="cn">NULL</span>, subtitle<span class="op">=</span><span class="cn">NULL</span>,</span>
 <span>                legend.title<span class="op">=</span><span class="st">"Group"</span>, legend.position<span class="op">=</span><span class="st">"right"</span>,</span>
@@ -88,6 +89,9 @@
 
   <dt id="arg-group-">group_2<a class="anchor" aria-label="anchor" href="#arg-group-"></a></dt>
 <dd><p>See argument <code>group_1</code>.</p></dd>
+
+  <dt id="arg-paired-boot">paired_boot<a class="anchor" aria-label="anchor" href="#arg-paired-boot"></a></dt>
+<dd><p>Either <code>TRUE</code> or <code>FALSE</code>. Specifying whether the covariance between group-specific estimates obtained from the same bootstrap samples should be accounted for when estimating the standard errors and confidence intervals of differences (<code>contrast="diff"</code>) or ratios (<code>contrast="ratio"</code>). Defaults to <code>TRUE</code>. Only relevant when <code>conf_int=TRUE</code> and <code>contrast</code> is either <code>"diff"</code> or <code>"ratio"</code>.</p></dd>
 
   <dt id="arg-max-t">max_t<a class="anchor" aria-label="anchor" href="#arg-max-t"></a></dt>
 <dd><p>A number indicating the latest survival time which is to be plotted.</p></dd>

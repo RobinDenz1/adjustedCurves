@@ -1,6 +1,6 @@
 # Changelog
 
-## adjustedCurves 0.12.1 (developmental version)
+## adjustedCurves 0.12.1
 
 Enhancements
 
@@ -22,6 +22,13 @@ Enhancements
   change accordingly, as suggested by
   [@HUI950319](https://github.com/HUI950319)
   ([\#63](https://github.com/RobinDenz1/adjustedCurves/issues/63))
+- Added the same `paired_boot` argument as described in the previous
+  point to
+  [`adjusted_rmst()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_rmst.md),
+  [`adjusted_rmtl()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_rmtl.md),
+  [`plot_rmst_curve()`](https://robindenz1.github.io/adjustedCurves/reference/plot_rmst_curve.md)
+  and
+  [`plot_rmtl_curve()`](https://robindenz1.github.io/adjustedCurves/reference/plot_rmtl_curve.md).
 - Treatments with \> 2 categories are now supported for
   `method = "aiptw"` in both
   [`adjustedsurv()`](https://robindenz1.github.io/adjustedCurves/reference/adjustedsurv.md)
@@ -65,18 +72,21 @@ Bug Fixes
   and the confidence intervals pooled over multiply imputed datasets,
   were based on a standard error that was too large by a factor of 1/S
   ([\#66](https://github.com/RobinDenz1/adjustedCurves/issues/66))
-- [`adjusted_rmst()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_rmst.md)
+- [`adjusted_surv_quantile()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_surv_quantile.md),
+  [`adjusted_rmst()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_rmst.md)
   and
   [`adjusted_rmtl()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_rmtl.md)
-  with `conf_int=TRUE` and multiply imputed data now pool the bootstrap
-  standard errors using Rubins Rule, as described in their documentation
-  and as already done in
+  with `conf_int=TRUE`, as well as
+  [`adjusted_curve_test()`](https://robindenz1.github.io/adjustedCurves/reference/adjusted_curve_test.md),
+  with multiply imputed data now pool the bootstrap standard errors
+  using Rubins Rule, as described in their documentation and as already
+  done in
   [`adjustedsurv()`](https://robindenz1.github.io/adjustedCurves/reference/adjustedsurv.md)
   and
   [`adjustedcif()`](https://robindenz1.github.io/adjustedCurves/reference/adjustedcif.md).
   Previously the standard errors were simply averaged over the imputed
   datasets, which ignored the between-imputation variance and made the
-  confidence intervals too narrow
+  confidence intervals too narrow.
 
 ## adjustedCurves 0.12.0
 

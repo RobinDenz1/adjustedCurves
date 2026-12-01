@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">adjustedCurves</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,7 +49,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">adjusted_rmtl</span><span class="op">(</span><span class="va">adj</span>, <span class="va">to</span>, from<span class="op">=</span><span class="fl">0</span>, conf_int<span class="op">=</span><span class="cn">FALSE</span>,</span>
 <span>              conf_level<span class="op">=</span><span class="fl">0.95</span>, interpolation<span class="op">=</span><span class="st">"steps"</span>,</span>
 <span>              contrast<span class="op">=</span><span class="st">"none"</span>, group_1<span class="op">=</span><span class="cn">NULL</span>,</span>
-<span>              group_2<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<span>              group_2<span class="op">=</span><span class="cn">NULL</span>, paired_boot<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -82,6 +82,9 @@
   <dt id="arg-group-">group_2<a class="anchor" aria-label="anchor" href="#arg-group-"></a></dt>
 <dd><p>Also a single character string specifying one of the levels of <code>variable</code>. This corresponds to the right side of the difference/ratio equation. See argument <code>group_2</code>. Ignored if <code>contrast="none"</code>.</p></dd>
 
+  <dt id="arg-paired-boot">paired_boot<a class="anchor" aria-label="anchor" href="#arg-paired-boot"></a></dt>
+<dd><p>Either <code>TRUE</code> or <code>FALSE</code>. Specifying whether the covariance between group-specific estimates obtained from the same bootstrap samples should be accounted for when estimating the standard errors and confidence intervals of differences (<code>contrast="diff"</code>) or ratios (<code>contrast="ratio"</code>). Defaults to <code>TRUE</code>. Only relevant when <code>conf_int=TRUE</code> and <code>contrast</code> is either <code>"diff"</code> or <code>"ratio"</code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -92,7 +95,8 @@
 <p>It can be interpreted as the mean time it takes an individual to succumb to the event of interest in group \(Z = z\) in the interval [0, <code>to</code>]. . More information on the method itself can be found in the references. Note however that simply subtracting the estimates from each other does not give a correct estimate of the area between the CIFs if the respective curves cross at some point. The <code><a href="adjusted_curve_test.html">adjusted_curve_test</a></code> function can be used to calculate the actual area between the curves instead. See <code><a href="adjusted_curve_test.html">?adjusted_curve_test</a></code> for more information.</p>
 <p>If an <code>adjustedsurv</code> object is supplied in the <code>adj</code> argument, the CIF is calculated from the adjusted survival curves using the simple transformation: \(\hat{F}_{z}(t) = 1 - \hat{S}_z(t)\). All further calculations are identical.</p>
 <p><strong><em>Confidence Intervals</em></strong></p>
-<p>If the <code>adj</code> object was created with <code>bootstrap=TRUE</code> in the corresponding function, bootstrap confidence intervals and standard errors for the RMTLs can be approximated by setting <code>conf_int</code> to <code>TRUE</code>. If bootstrap samples occur where the CIF is not estimated up to <code>to</code>, the bootstrap sample is discarded and not used in further calculations. Approximate variance calculations not relying on the bootstrap estimates are currently not implemented. When using <code>contrast="diff"</code> the standard error of the difference between the two RMST values is approximated by \(SE_{group_1 - group_2} = \sqrt{SE_{group_1}^2 + SE_{group_2}^2}\). When using <code>contrast="ratio"</code> the confidence intervals are calculated using the approximate formula given by Fieller (1954), assuming that the values are independent.</p>
+<p>If the <code>adj</code> object was created with <code>bootstrap=TRUE</code> in the corresponding function, bootstrap confidence intervals and standard errors for the RMTLs can be approximated by setting <code>conf_int</code> to <code>TRUE</code>. If bootstrap samples occur where the CIF is not estimated up to <code>to</code>, the bootstrap sample is discarded and not used in further calculations. Approximate variance calculations not relying on the bootstrap estimates are currently not implemented.</p>
+<p>When estimating differences or ratios between groups, the standard errors can account for the correlation between the group-specific estimates by setting <code>paired_boot=TRUE</code> (the default). This is achieved by using the covariance between the RMST estimates obtained from the same bootstrap samples. For differences, this covariance is incorporated into the variance of the difference; for ratios, it is incorporated into the Fieller confidence interval. This can improve the precision of the inference when estimates from different groups are correlated. Setting <code>paired_boot=FALSE</code> ignores this covariance and treats the group-specific estimates as independent, reproducing the previous behavior (version &lt;= 0.12.0). When using multiple imputation, the covariance estimates are pooled across imputations using Rubin's rules.</p>
 <p><strong><em>More than Two Groups</em></strong></p>
 <p>If more than two groups are present in <code>variable</code>, all other comparisons except for <code>group_1 vs. group_2</code> are ignored. If multiple comparisons are desired, the user needs to call this function multiple times and adjust the <code>group_1</code> and <code>group_2</code> arguments accordingly.</p>
 <p><strong><em>Multiple Imputation</em></strong></p>

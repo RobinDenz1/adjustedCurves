@@ -10,7 +10,7 @@ survival curves.
 adjusted_rmst(adjsurv, to, from=0, conf_int=FALSE,
               conf_level=0.95, interpolation="steps",
               contrast="none", group_1=NULL,
-              group_2=NULL)
+              group_2=NULL, paired_boot=TRUE)
 ```
 
 ## Arguments
@@ -86,6 +86,15 @@ adjusted_rmst(adjsurv, to, from=0, conf_int=FALSE,
   `variable`. This corresponds to the right side of the difference/ratio
   equation. See argument `group_2`. Ignored if `contrast="none"`.
 
+- paired_boot:
+
+  Either `TRUE` or `FALSE`. Specifying whether the covariance between
+  group-specific estimates obtained from the same bootstrap samples
+  should be accounted for when estimating the standard errors and
+  confidence intervals of differences (`contrast="diff"`) or ratios
+  (`contrast="ratio"`). Defaults to `TRUE`. Only relevant when
+  `conf_int=TRUE` and `contrast` is either `"diff"` or `"ratio"`.
+
 ## Details
 
 The adjusted restricted mean survival times (RMST) are estimated by
@@ -119,12 +128,20 @@ RMSTs can be approximated by setting `conf_int` to `TRUE`. If bootstrap
 samples occur where the survival function is not estimated up to `to`,
 the bootstrap sample is discarded and not used in further calculations.
 Approximate variance calculations not relying on the bootstrap estimates
-are currently not implemented. When using `contrast="diff"` the standard
-error of the difference between the two RMST values is approximated by
-\\SE\_{group_1 - group_2} = \sqrt{SE\_{group_1}^2 + SE\_{group_2}^2}\\.
-When using `contrast="ratio"` the confidence intervals are calculated
-using the approximate formula given by Fieller (1954), assuming that the
-values are independent.
+are currently not implemented.
+
+When estimating differences or ratios between groups, the standard
+errors can account for the correlation between the group-specific
+estimates by setting `paired_boot=TRUE` (the default). This is achieved
+by using the covariance between the RMST estimates obtained from the
+same bootstrap samples. For differences, this covariance is incorporated
+into the variance of the difference; for ratios, it is incorporated into
+the Fieller confidence interval. This can improve the precision of the
+inference when estimates from different groups are correlated. Setting
+`paired_boot=FALSE` ignores this covariance and treats the
+group-specific estimates as independent, reproducing the previous
+behavior (version \<= 0.12.0). When using multiple imputation, the
+covariance estimates are pooled across imputations using Rubin's rules.
 
 ***More than Two Groups***
 

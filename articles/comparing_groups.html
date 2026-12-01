@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">adjustedCurves</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -305,13 +305,13 @@ function. The difference and its’ associated confidence interval may be
 estimated using:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/adjusted_rmst.html">adjusted_rmst</a></span><span class="op">(</span><span class="va">adjsurv</span>, to<span class="op">=</span><span class="fl">0.7</span>, conf_int<span class="op">=</span><span class="cn">TRUE</span>, contrast<span class="op">=</span><span class="st">"diff"</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##    to       diff         se    ci_lower   ci_upper   p_value</span></span>
-<span><span class="co">## 1 0.7 0.03103241 0.02106098 -0.01024636 0.07231118 0.1406284</span></span></code></pre>
+<pre><code><span><span class="co">##    to       diff         se     ci_lower   ci_upper   p_value</span></span>
+<span><span class="co">## 1 0.7 0.03103241 0.02051602 -0.009178247 0.07124307 0.1303828</span></span></code></pre>
 <p>The ratio can be estimated in a similar fashion, using:</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/adjusted_rmst.html">adjusted_rmst</a></span><span class="op">(</span><span class="va">adjsurv</span>, to<span class="op">=</span><span class="fl">0.7</span>, conf_int<span class="op">=</span><span class="cn">TRUE</span>, contrast<span class="op">=</span><span class="st">"ratio"</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    to    ratio  ci_lower ci_upper   p_value</span></span>
-<span><span class="co">## 1 0.7 1.075737 0.9760984 1.185515 0.1406284</span></span></code></pre>
+<span><span class="co">## 1 0.7 1.075737 0.9785614 1.182531 0.1303828</span></span></code></pre>
 <p>Again, the p-values are identical. This method removes some of the
 arbitrariness of choosing a single point in time to perform the
 comparison, as was done using simple differences or ratios. However, it

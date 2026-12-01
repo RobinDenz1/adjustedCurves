@@ -254,9 +254,9 @@ plot(adj)
 #> Warning: Rare event 
 #> Warning: Rare event 
 #> Warning: Rare event 
+#> Warning: Rare event 
 #> Warning: Estimated risk outside the range [0,1].
 #> Consider setting the argument 'product.limit' to FALSE. 
-#> Warning: Rare event 
 
 # }
 ```

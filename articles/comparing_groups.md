@@ -320,8 +320,8 @@ estimated using:
 adjusted_rmst(adjsurv, to=0.7, conf_int=TRUE, contrast="diff")
 ```
 
-    ##    to       diff         se    ci_lower   ci_upper   p_value
-    ## 1 0.7 0.03103241 0.02106098 -0.01024636 0.07231118 0.1406284
+    ##    to       diff         se     ci_lower   ci_upper   p_value
+    ## 1 0.7 0.03103241 0.02051602 -0.009178247 0.07124307 0.1303828
 
 The ratio can be estimated in a similar fashion, using:
 
@@ -331,7 +331,7 @@ adjusted_rmst(adjsurv, to=0.7, conf_int=TRUE, contrast="ratio")
 ```
 
     ##    to    ratio  ci_lower ci_upper   p_value
-    ## 1 0.7 1.075737 0.9760984 1.185515 0.1406284
+    ## 1 0.7 1.075737 0.9785614 1.182531 0.1303828
 
 Again, the p-values are identical. This method removes some of the
 arbitrariness of choosing a single point in time to perform the
