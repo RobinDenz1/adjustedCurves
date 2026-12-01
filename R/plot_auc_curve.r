@@ -106,7 +106,7 @@ plot_auc_curve <- function(adj, estimate, times=NULL, conf_int=FALSE,
 ## of two RMST / RMTL curves should be plotted instead
 plot_auc_diff <- function(adj, estimate, times=NULL, conf_int=FALSE,
                           conf_level=0.95, interpolation="steps", max_t=Inf,
-                          type, group_1=NULL, group_2=NULL,
+                          type, group_1=NULL, group_2=NULL, paired_boot=TRUE,
                           color="black", linetype="solid",
                           size=1, alpha=1, xlab="Time", ylab,
                           title=NULL, subtitle=NULL,
@@ -137,12 +137,12 @@ plot_auc_diff <- function(adj, estimate, times=NULL, conf_int=FALSE,
     plotdata <- adjusted_rmst(adjsurv=adj, from=0, to=times, conf_int=conf_int,
                               conf_level=conf_level, group_1=group_1,
                               group_2=group_2, interpolation=interpolation,
-                              contrast=type)
+                              contrast=type, paired_boot=paired_boot)
   } else if (estimate=="rmtl") {
     plotdata <- adjusted_rmtl(adj=adj, from=0, to=times, conf_int=conf_int,
                               conf_level=conf_level, group_1=group_1,
                               group_2=group_2, interpolation=interpolation,
-                              contrast=type)
+                              contrast=type, paired_boot=paired_boot)
   }
   plotdata$se <- NULL
 
@@ -191,7 +191,8 @@ plot_auc_diff <- function(adj, estimate, times=NULL, conf_int=FALSE,
 plot_rmst_curve <- function(adjsurv, times=NULL, conf_int=FALSE,
                             conf_level=0.95, interpolation="steps",
                             contrast="none", group_1=NULL, group_2=NULL,
-                            max_t=Inf, color=TRUE, linetype=FALSE, facet=FALSE,
+                            paired_boot=TRUE, max_t=Inf, color=TRUE,
+                            linetype=FALSE, facet=FALSE,
                             size=1, alpha=1, xlab="Time", ylab="RMST",
                             title=NULL, subtitle=NULL, legend.title="Group",
                             legend.position="right",
@@ -245,7 +246,8 @@ plot_rmst_curve <- function(adjsurv, times=NULL, conf_int=FALSE,
                        line_at_ref_size=line_at_ref_size,
                        line_at_ref_color=line_at_ref_color,
                        line_at_ref_linetype=line_at_ref_linetype,
-                       line_at_ref_alpha=line_at_ref_alpha, ...)
+                       line_at_ref_alpha=line_at_ref_alpha,
+                       paired_boot=paired_boot, ...)
   }
   return(p)
 }
@@ -255,7 +257,8 @@ plot_rmst_curve <- function(adjsurv, times=NULL, conf_int=FALSE,
 plot_rmtl_curve <- function(adj, times=NULL, conf_int=FALSE,
                             conf_level=0.95, interpolation="steps",
                             contrast="none", group_1=NULL, group_2=NULL,
-                            max_t=Inf, color=TRUE, linetype=FALSE, facet=FALSE,
+                            paired_boot=TRUE, max_t=Inf, color=TRUE,
+                            linetype=FALSE, facet=FALSE,
                             size=1, alpha=1, xlab="Time", ylab="RMTL",
                             title=NULL, subtitle=NULL, legend.title="Group",
                             legend.position="right",
@@ -310,7 +313,8 @@ plot_rmtl_curve <- function(adj, times=NULL, conf_int=FALSE,
                        line_at_ref_size=line_at_ref_size,
                        line_at_ref_color=line_at_ref_color,
                        line_at_ref_linetype=line_at_ref_linetype,
-                       line_at_ref_alpha=line_at_ref_alpha, ...)
+                       line_at_ref_alpha=line_at_ref_alpha,
+                       paired_boot=paired_boot, ...)
   }
   return(p)
 }

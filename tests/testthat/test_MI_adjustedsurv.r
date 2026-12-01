@@ -488,9 +488,9 @@ test_that("adjusted_surv_quantile, 2 treatments, no boot, difference, p", {
 test_that("adjusted_surv_quantile, 2 treatments, conf_int, difference", {
   adj_med <- adjusted_surv_quantile(adjsurv, contrast="diff", conf_int=TRUE)
   expect_equal(round(adj_med$diff, 4), -0.1468)
-  expect_equal(round(adj_med$se, 4), 0.1271)
-  expect_equal(round(adj_med$ci_lower, 4), -0.3958)
-  expect_equal(round(adj_med$p_value, 4), 0.2482)
+  expect_equal(round(adj_med$se, 3), 0.156)
+  expect_equal(round(adj_med$ci_lower, 3), -0.452)
+  expect_equal(round(adj_med$p_value, 3), 0.346)
 })
 
 test_that("adjusted_surv_quantile, 2 treatments, no boot, ratio", {
@@ -515,7 +515,7 @@ test_that("adjusted_rmst, 2 treatments, boot", {
 test_that("adjusted_curve_test, 2 treatments", {
   adj_test <- adjusted_curve_test(adjsurv, from=0, to=1)
   expect_equal(round(adj_test$observed_diff_integral, 4), -0.1451)
-  expect_equal(round(adj_test$integral_se, 4), 0.0585)
+  expect_equal(round(adj_test$integral_se, 4), 0.0606)
   expect_equal(round(adj_test$p_value, 4), 0)
   expect_equal(adj_test$n_boot, 3)
 })
@@ -524,7 +524,7 @@ test_that("adjusted_curve_test, 2 treatments", {
 test_that("adjusted_curve_test, 2 treatments, linear", {
   adj_test <- adjusted_curve_test(adjsurv, from=0, to=1, interpolation="linear")
   expect_equal(round(adj_test$observed_diff_integral, 4), -0.1504)
-  expect_equal(round(adj_test$integral_se, 4), 0.0651)
+  expect_equal(round(adj_test$integral_se, 4), 0.0664)
   expect_equal(round(adj_test$p_value, 4), 0)
   expect_equal(adj_test$n_boot, 3)
 })
@@ -573,7 +573,7 @@ test_that("adjusted_curve_test, 3 treatments", {
   adj_test <- adjusted_curve_test(adjsurv, from=0, to=0.6, conf_level=0.95)
   expect_equal(round(adj_test$`Chemo vs. OP`$observed_diff_integral, 4),
                0.134)
-  expect_equal(round(adj_test$`Chemo vs. OP`$integral_se, 4), 0.0253)
+  expect_equal(round(adj_test$`Chemo vs. OP`$integral_se, 4), 0.0277)
   expect_equal(round(adj_test$`Chemo vs. OP`$p_value, 4), 0)
   expect_equal(round(adj_test$`Chemo vs. OP`$mids_p_values, 4),
                c(0, 0, 0))

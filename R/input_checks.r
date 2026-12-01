@@ -561,7 +561,8 @@ check_inputs_sim_fun <- function(n, lcovars, outcome_betas, surv_dist,
 }
 
 ## for adjusted_rmst function
-check_inputs_adj_rmst <- function(adjsurv, from, to, conf_int, contrast) {
+check_inputs_adj_rmst <- function(adjsurv, from, to, conf_int, contrast,
+                                  paired_boot=FALSE) {
 
   if ((!is.numeric(from) | !is.numeric(to)) &
       length(from)==1 & length(to)>=1) {
@@ -583,6 +584,9 @@ check_inputs_adj_rmst <- function(adjsurv, from, to, conf_int, contrast) {
             " they were not estimated.",
             " Need 'bootstrap=TRUE' in 'adjustedsurv' function call.",
             call.=FALSE)
+  } else if (!(is.logical(paired_boot) && length(paired_boot) == 1 &&
+                   !is.na(paired_boot))) {
+    stop("'paired_boot' must be either TRUE or FALSE.")
   }
 
   if (any(to > max(adjsurv$adj$time, na.rm=TRUE))) {
@@ -597,7 +601,8 @@ check_inputs_adj_rmst <- function(adjsurv, from, to, conf_int, contrast) {
 }
 
 ## for adjusted_rmtl function
-check_inputs_adj_rmtl <- function(adj, from, to, conf_int, contrast) {
+check_inputs_adj_rmtl <- function(adj, from, to, conf_int, contrast,
+                                  paired_boot=FALSE) {
 
   if ((!is.numeric(from) | !is.numeric(to)) &
        length(from)==1 & length(to)>=1) {
@@ -620,6 +625,9 @@ check_inputs_adj_rmtl <- function(adj, from, to, conf_int, contrast) {
             " they were not estimated.",
             " Need 'bootstrap=TRUE' in 'adjustedsurv'/'adjustedcif'",
             " function call.", call.=FALSE)
+  } else if (!(is.logical(paired_boot) && length(paired_boot) == 1 &&
+               !is.na(paired_boot))) {
+    stop("'paired_boot' must be either TRUE or FALSE.")
   }
 
   max_t <- max(adj$adj$time, na.rm=TRUE)

@@ -484,7 +484,7 @@ adjustedsurv_boot <- function(data, variable, ev_time, event, method,
   }
 
   if ((method %in% c("iptw_km", "iptw_cox", "iptw_pseudo", "aiptw",
-                     "aiptw_pseudo")) &&
+                     "aiptw_pseudo", "iptw_cens")) &&
       (inherits(pass_args$treatment_model, c("glm", "multinom")))) {
     pass_args$treatment_model <- stats::update(pass_args$treatment_model,
                                                data=boot_samp, trace=FALSE)

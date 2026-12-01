@@ -4,23 +4,57 @@
 #' @importFrom dplyr %>%
 get_surv_quantile_boot_se.mi <- function(mids_analyses, p, interpolation) {
 
-  # silcence devtools checks
-  group <- se <- NULL
+  # silence devtools checks
+  group <- se <- q_surv <- n_boot <- NULL
 
-  # get standard error for all multiply imputed datasets
+  # get estimates and standard errors for all imputed datasets
   out <- vector(mode="list", length=length(mids_analyses))
-  for (i in seq_len(length(mids_analyses))) {
-    boot_data_i <- mids_analyses[[i]]$boot_data
-    out[[i]] <- get_surv_quantile_boot_se(boot_surv=boot_data_i,
-                                          p=p, interpolation=interpolation)
+
+  for (i in seq_along(mids_analyses)) {
+
+    imp <- mids_analyses[[i]]
+
+    # Bootstrap standard errors within this imputation
+    boot_stats_i <- get_surv_quantile_boot_se(
+      boot_surv=imp$boot_data,
+      p=p,
+      interpolation=interpolation
+    )
+
+    # Quantile estimates within this imputation
+    quantile_i <- get_surv_quantiles(
+      plotdata=imp$adj,
+      p=p,
+      conf_int=FALSE,
+      interpolation=interpolation,
+      conf_level=0.95,
+      orig_conf_level=0.95,
+      method=imp$method,
+      use_boot=FALSE
+    )
+
+    # Combine estimates and standard errors
+    out[[i]] <- dplyr::left_join(
+      boot_stats_i,
+      quantile_i[, c("p", "group", "q_surv")],
+      by=c("p", "group")
+    )
   }
+
   out <- dplyr::bind_rows(out)
 
-  # pool them using Rubins Rule
+  # Pool standard errors using Rubin's rules
   boot_stats <- out %>%
     dplyr::group_by(p, group) %>%
-    dplyr::summarise(se=mean(se, na.rm=TRUE),
-                     .groups="drop_last")
+    dplyr::summarise(
+      se=pool_mi_se(
+        estimates=q_surv,
+        standard_errors=se,
+        na.rm=TRUE
+      ),
+      n_boot=min(n_boot),
+      .groups="drop"
+    )
 
   return(boot_stats)
 }

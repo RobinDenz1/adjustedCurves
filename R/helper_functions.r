@@ -600,3 +600,32 @@ max_observed_time <- function(mids, variable, ev_time, event, levs, cause,
 
   return(max_t_group)
 }
+
+## use Rubins Rule to pool variances in multiple imputation
+pool_mi_se <- function(estimates, standard_errors, na.rm=FALSE) {
+
+  if (na.rm) {
+    keep <- !is.na(estimates) & !is.na(standard_errors)
+    estimates <- estimates[keep]
+    standard_errors <- standard_errors[keep]
+  }
+
+  m <- length(estimates)
+
+  if (m == 0L) {
+    return(NA_real_)
+  }
+
+  # Within-imputation variance
+  var_within <- mean(standard_errors^2)
+
+  # Between-imputation variance
+  var_between <- if (m > 1L) {
+    stats::var(estimates)
+  } else {
+    0
+  }
+
+  # Total variance according to Rubin's rules
+  return(sqrt(var_within + (1 + 1/m) * var_between))
+}

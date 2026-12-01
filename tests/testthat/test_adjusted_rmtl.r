@@ -54,7 +54,8 @@ test_that("rmtl surv, with boot", {
 })
 
 test_that("rmtl surv, with boot, diff", {
-  adj_rmtl <- adjusted_rmtl(adj, to=1.1, conf_int=TRUE, contrast="diff")
+  adj_rmtl <- adjusted_rmtl(adj, to=1.1, conf_int=TRUE, contrast="diff",
+                            paired_boot=FALSE)
   expect_equal(round(adj_rmtl$diff, 4), 0.151)
   expect_equal(round(adj_rmtl$se, 4), 0.1036)
   expect_equal(round(adj_rmtl$ci_lower, 4), -0.0521)
@@ -63,7 +64,8 @@ test_that("rmtl surv, with boot, diff", {
 })
 
 test_that("rmtl surv, with boot, ratio", {
-  adj_rmtl <- adjusted_rmtl(adj, to=1.1, conf_int=TRUE, contrast="ratio")
+  adj_rmtl <- adjusted_rmtl(adj, to=1.1, conf_int=TRUE, contrast="ratio",
+                            paired_boot=FALSE)
   expect_equal(round(adj_rmtl$ratio, 4), 1.3529)
   expect_equal(round(adj_rmtl$ci_lower, 4), 0.8984)
   expect_equal(round(adj_rmtl$ci_upper, 4), 2.0969)

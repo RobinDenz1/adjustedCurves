@@ -49,3 +49,43 @@ test_that("adjusted_rmtl pools the bootstrap se using Rubins Rule", {
   expect_equal(pooled$se, c(rubin_se(rmtl[1, ], se[1, ]),
                             rubin_se(rmtl[2, ], se[2, ])))
 })
+
+test_that("adjusted_rmst pools paired contrast SEs using Rubin's rules", {
+
+  pooled <- adjusted_rmst(
+    adj, to=0.8, conf_int=TRUE, contrast="diff"
+  )
+
+  single <- lapply(
+    adj$mids_analyses,
+    adjusted_rmst,
+    to=0.8,
+    conf_int=TRUE,
+    contrast="diff"
+  )
+
+  estimates <- vapply(single, function(x) x$diff, numeric(1))
+  se <- vapply(single, function(x) x$se, numeric(1))
+
+  expect_equal(pooled$se, rubin_se(estimates, se))
+})
+
+test_that("adjusted_rmtl pools paired contrast SEs using Rubin's rules", {
+
+  pooled <- adjusted_rmtl(
+    adj, to=0.8, conf_int=TRUE, contrast="diff"
+  )
+
+  single <- lapply(
+    adj$mids_analyses,
+    adjusted_rmtl,
+    to=0.8,
+    conf_int=TRUE,
+    contrast="diff"
+  )
+
+  estimates <- vapply(single, function(x) x$diff, numeric(1))
+  se <- vapply(single, function(x) x$se, numeric(1))
+
+  expect_equal(pooled$se, rubin_se(estimates, se))
+})

@@ -220,10 +220,13 @@ adjusted_curve_test.MI <- function(adj, to, from, conf_level, est,
     # pool values
     pooled_dat <- dat %>%
       dplyr::group_by(., comparison) %>%
-      dplyr::summarise(area_est=mean(area_est),
-                       area_se=mean(area_se),
-                       p_value=pool_p_values(p_val),
-                       n_boot=min(n_boot))
+      dplyr::summarise(
+        area_se=pool_mi_se(estimates=area_est,
+                           standard_errors=area_se),
+        area_est=mean(area_est),
+        p_value=pool_p_values(p_val),
+        n_boot=min(n_boot)
+      )
 
     # create one curve_test object for each comparison
     output <- list(mids_analyses=mids_out)
@@ -287,7 +290,8 @@ adjusted_curve_test.MI <- function(adj, to, from, conf_level, est,
 
     # pool the values
     observed_diff_integral <- mean(area_ests)
-    pooled_se <- mean(area_se)
+    pooled_se <- pool_mi_se(estimates=area_ests,
+                            standard_errors=area_se)
     pooled_ci <- confint_surv(surv=observed_diff_integral,
                               se=pooled_se,
                               conf_level=conf_level,

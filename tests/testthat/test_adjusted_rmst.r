@@ -75,7 +75,8 @@ test_that("rmst 2 treatments, with boot, multiple to", {
 })
 
 test_that("rmst 2 treatments, with boot, ratio", {
-  adj_rmst <- adjusted_rmst(adj, to=1.1, conf_int=TRUE, contrast="ratio")
+  adj_rmst <- adjusted_rmst(adj, to=1.1, conf_int=TRUE, contrast="ratio",
+                            paired_boot=FALSE)
   expect_equal(round(adj_rmst$ratio, 4), 0.7753)
   expect_equal(round(adj_rmst$ci_lower, 4), 0.5245)
   expect_equal(round(adj_rmst$ci_upper, 4), 1.0894)
@@ -83,7 +84,8 @@ test_that("rmst 2 treatments, with boot, ratio", {
 })
 
 test_that("rmst 2 treatments, with boot, diff", {
-  adj_rmst <- adjusted_rmst(adj, to=1.1, conf_int=TRUE, contrast="diff")
+  adj_rmst <- adjusted_rmst(adj, to=1.1, conf_int=TRUE, contrast="diff",
+                            paired_boot=FALSE)
   expect_equal(round(adj_rmst$diff, 4), -0.1510)
   expect_equal(round(adj_rmst$se, 4), 0.1036)
   expect_equal(round(adj_rmst$ci_lower, 4), -0.3541)

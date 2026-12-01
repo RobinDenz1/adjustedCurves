@@ -35,7 +35,8 @@ test_that("plot difference, rmst", {
 })
 
 test_that("plot difference, rmst conf_int", {
-  plt <- plot_rmst_curve(adj, contrast="diff", conf_int=TRUE)
+  plt <- plot_rmst_curve(adj, contrast="diff", conf_int=TRUE,
+                         paired_boot=FALSE)
   expect_s3_class(plt, "ggplot")
   vdiffr::expect_doppelganger("plot difference, rmst conf_int", fig=plt)
 })
@@ -47,7 +48,8 @@ test_that("plot ratio, rmst", {
 })
 
 test_that("plot ratio, rmst conf_int", {
-  plt <- plot_rmst_curve(adj, contrast="ratio", conf_int=TRUE)
+  plt <- plot_rmst_curve(adj, contrast="ratio", conf_int=TRUE,
+                         paired_boot=FALSE)
   expect_s3_class(plt, "ggplot")
   vdiffr::expect_doppelganger("plot ratio, rmst conf_int", fig=plt)
 })
@@ -135,7 +137,8 @@ test_that("plot difference, rmtl no arguments", {
 })
 
 test_that("plot difference, rmtl conf_int", {
-  plt <- plot_rmtl_curve(adj, conf_int=TRUE, contrast="diff")
+  plt <- plot_rmtl_curve(adj, conf_int=TRUE, contrast="diff",
+                         paired_boot=FALSE)
   expect_s3_class(plt, "ggplot")
   vdiffr::expect_doppelganger("plot difference, rmtl conf_int", fig=plt)
 })

@@ -11,7 +11,8 @@ A function to graphically display the Restricted Mean Time Lost (RMTL) over time
 plot_rmtl_curve(adj, times=NULL, conf_int=FALSE,
                 conf_level=0.95, interpolation="steps",
                 contrast="none", group_1=NULL, group_2=NULL,
-                max_t=Inf, color=TRUE, linetype=FALSE,
+                paired_boot=TRUE, max_t=Inf,
+                color=TRUE, linetype=FALSE,
                 facet=FALSE, size=1, alpha=1, xlab="Time",
                 ylab="RMTL", title=NULL, subtitle=NULL,
                 legend.title="Group", legend.position="right",
@@ -48,6 +49,9 @@ A single character string specifying one of the possible levels of \code{variabl
   }
   \item{group_2}{
 See argument \code{group_1}.
+  }
+  \item{paired_boot}{
+Either \code{TRUE} or \code{FALSE}. Specifying whether the covariance between group-specific estimates obtained from the same bootstrap samples should be accounted for when estimating the standard errors and confidence intervals of differences (\code{contrast="diff"}) or ratios (\code{contrast="ratio"}). Defaults to \code{TRUE}. Only relevant when \code{conf_int=TRUE} and \code{contrast} is either \code{"diff"} or \code{"ratio"}.
   }
   \item{max_t}{
 A number indicating the latest survival time which is to be plotted.
