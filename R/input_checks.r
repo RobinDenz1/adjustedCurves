@@ -795,6 +795,8 @@ check_inputs_adjustedcif <- function(data, variable, ev_time, event, method,
     # Check if event variable has the right format
     if (!is.numeric(data[, event])) {
       stop("The column in 'data' specified by 'event' must be numeric.")
+    } else if (method=="matching" && !cause %in% setdiff(data[, event], 0)) {
+      stop("There are no events of the specified 'cause' in 'data'.")
     } else if (all(data[, event] %in% c(0, 1, NA))) {
       warning("It is recommended to use the 'adjustedsurv' function",
               " when the 'event' variable is binary.")

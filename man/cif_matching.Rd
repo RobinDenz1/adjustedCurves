@@ -32,10 +32,10 @@ Further arguments passed to the \code{Match} function of the \pkg{Matching} Pack
 \item{\strong{Allowed Time Values:} Allows both continuous and integer time.}
 \item{\strong{Bounded Estimates:} Estimates are guaranteed to be bounded in the 0 to 1 probability range.}
 \item{\strong{Monotone Function:} Estimates are guaranteed to be monotone.}
-\item{\strong{Dependencies:} This method relies on both the \pkg{Matching} and the \pkg{cmprsk} packages.}
+\item{\strong{Dependencies:} This method relies on both the \pkg{Matching} and the \pkg{survival} packages.}
 }
 
-Using the estimated propensity score, the individual observations in the dataset are matched to each other creating a new dataset in which the covariate distributions are balanced in respect to the two groups defined by \code{variable}. A simple Aalen-Johansen estimator is then used to calculate the confounder-adjusted CIFs. This corresponds to the method described in Austin & Fine (2019). Details on the algorithm used for matching can be found in the documentation of the \pkg{Matching} package.
+Using the estimated propensity score, the individual observations in the dataset are matched to each other creating a new dataset in which the covariate distributions are balanced in respect to the two groups defined by \code{variable}. A weighted Aalen-Johansen estimator, using the weights returned by the \code{Match} function, is then used to calculate the confounder-adjusted CIFs. This corresponds to the method described in Austin & Fine (2019). Details on the algorithm used for matching can be found in the documentation of the \pkg{Matching} package.
 
 Simulation results showed that this specific implementation of this method is the least efficient method contained in this R-Package. While it does produce unbiased estimates, the variation in these estimates is very high. We strongly suggest using one of the other methods implemented here.
 
@@ -45,7 +45,7 @@ Adds the following additional objects to the output of the \code{adjustedcif} fu
 
 \itemize{
 \item \code{match_object}: The object creates using the \code{Match} function.
-\item \code{cuminc_object}: The \code{cuminc} object fit on the matched data.
+\item \code{survfit_object}: The \code{survfit} object fit on the matched data.
 }
 }
 \references{
@@ -56,7 +56,7 @@ Robin Denz
 }
 
 \seealso{
-\code{\link[Matching]{Match}}, \code{\link[cmprsk]{cuminc}}
+\code{\link[Matching]{Match}}, \code{\link[survival]{survfit}}
 }
 \examples{
 library(adjustedCurves)

@@ -74,27 +74,32 @@ cif_matching <- function(data, variable, ev_time, event, cause, conf_int,
   rr <- Matching::Match(Tr=data[, variable], X=ps_score, estimand="ATE", ...)
   m_dat <- rbind(data[rr$index.treated, ], data[rr$index.control, ])
 
-  # estimate cif
-  plotdata <- cif_aalen_johansen(data=m_dat,
-                                 variable=variable,
-                                 ev_time=ev_time,
-                                 event=event,
-                                 cause=cause,
-                                 conf_int=FALSE,
-                                 conf_level=conf_level)$plotdata
+  # NOTE: due to ties in the propensity score, one individual may be matched
+  #       to multiple others, so the weights need to be used here as well
+  m_dat$match_weights <- c(rr$weights, rr$weights)
+
+  # estimate cif using a weighted Aalen-Johansen estimator, the first level of
+  # the event factor is interpreted as censoring by survfit(). The cause of
+  # interest is always included, because it may be missing in bootstrap samples
+  m_dat$.EVENT <- factor(m_dat[, event],
+                         levels=union(0, sort(c(cause, data[, event]))))
+  form <- paste0("survival::Surv(`", ev_time, "`, .EVENT) ~ `", variable, "`")
+  surv <- survival::survfit(stats::as.formula(form), data=m_dat,
+                            weights=m_dat$match_weights, se.fit=FALSE)
+  plotdata <- data.frame(time=surv$time,
+                         cif=surv$pstate[, match(as.character(cause),
+                                                 surv$states)],
+                         group=c(rep(levs[1], surv$strata[1]),
+                                 rep(levs[2], surv$strata[2])))
 
   if (!is.null(times)) {
-    plotdata$se <- NULL
     plotdata <- specific_times(plotdata, times, est="cif")
   }
-
-  # get factor levels back
-  plotdata$group[plotdata$group==0] <- levs[1]
-  plotdata$group[plotdata$group==1] <- levs[2]
   plotdata$group <- factor(plotdata$group, levels=levs)
 
   output <- list(plotdata=plotdata,
-                 match_object=rr)
+                 match_object=rr,
+                 survfit_object=surv)
   class(output) <- "adjustedcif.method"
 
   return(output)
