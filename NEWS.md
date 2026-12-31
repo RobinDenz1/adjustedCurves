@@ -1,4 +1,10 @@
 
+# adjustedCurves 0.12.2
+
+Bug Fixes
+
+* Fixed a bug in `adjustedcif()` with `method="matching"`, where the weights returned by `Matching::Match()` were ignored. When there are ties in the propensity score, one individual is matched to all tied individuals of the other group and the resulting pairs are down-weighted accordingly. Without the weights, the estimates could be biased, most noticeably when all covariates in the propensity score model are categorical. `adjustedsurv()` was not affected.
+
 # adjustedCurves 0.12.1
 
 Enhancements
